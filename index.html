@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DeskScout · Coworking in Hyderabad</title>
+  <meta name="description" content="Explore a selection of Hyderabad coworking spaces and compare daily desk prices and ratings from public sources.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="spaces.js"></script>
+  <script defer src="directory.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./index.html"><img src="assets/mark.svg" width="34" height="38" alt="">DeskScout</a>
+      <button id="explore" aria-current="page"><span data-icon="compass"></span>Explore</button>
+      <button id="saved"><span data-icon="heart"></span>Saved<span id="saveCount"></span></button>
+      <button id="compare"><span data-icon="compare"></span>Compare <span id="count">0</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <h1>Coworking in <em>Hyderabad</em></h1>
+          <p>Find your next workspace. Compare day pass prices and ratings.</p>
+        </div>
+        <form id="filters" role="search">
+          <label class="query"><span data-icon="search"></span>
+            <input id="query" type="search" aria-label="Search by space or area" placeholder="Search spaces or areas" autocomplete="off">
+          </label>
+          <label><span data-icon="pin"></span>
+            <select id="area" aria-label="Area"><option value="">All areas</option></select>
+            <span data-icon="down"></span>
+          </label>
+          <label><span data-icon="rupee"></span>
+            <select id="price" aria-label="Day pass price">
+              <option value="">Day pass price</option><option value="500">Up to ₹500</option><option value="600">Up to ₹600</option>
+              <option value="700">Up to ₹700</option><option value="over">Over ₹700</option>
+              <option value="known">Price listed</option><option value="unknown">Unknown price</option>
+            </select>
+            <span data-icon="down"></span>
+          </label>
+          <label><span data-icon="star"></span>
+            <select id="rating" aria-label="Minimum rating">
+              <option value="">Any rating</option><option value="4">4.0 and up</option>
+              <option value="4.5">4.5 and up</option><option value="4.8">4.8 and up</option>
+              <option value="unknown">Unknown rating</option>
+            </select>
+            <span data-icon="down"></span>
+          </label>
+          <button class="primary" type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+    <section class="wrap results" aria-labelledby="matches">
+      <div class="toolbar">
+        <h2 id="matches" aria-live="polite"></h2>
+        <button class="info" data-action="about" aria-label="About the data" title="About the data"><span data-icon="info"></span></button>
+        <button id="clear" hidden data-action="reset">Clear filters</button>
+        <label class="sort">
+          <span data-icon="sort"></span><span>Sort by</span>
+          <select id="sort" aria-label="Sort by">
+            <option value="">Default</option><option value="low">Lowest price</option>
+            <option value="high">Highest price</option><option value="best">Top rated</option><option value="name">Name A–Z</option>
+          </select>
+          <span data-icon="down"></span>
+        </label>
+        <div class="views" role="group" aria-label="Layout">
+          <button aria-label="Grid view" id="grid" aria-pressed="true"><span data-icon="grid"></span></button>
+          <button aria-label="List view" id="list" aria-pressed="false"><span data-icon="list"></span></button>
+        </div>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>A selection of Hyderabad workspaces. Prices and ratings can change.</span>
+    <button data-action="about">About the data <span data-icon="info"></span></button>
+  </footer>
+  <aside id="tray" hidden aria-label="Compare selected spaces"></aside>
+  <dialog aria-labelledby="modal-title" id="modal">
+    <button class="round close" data-action="close" aria-label="Close"><span data-icon="x"></span></button>
+    <div id="content"></div>
+  </dialog>
+  <div role="status" id="message"></div>
+</body>
+</html>
